@@ -1,0 +1,77 @@
+# AWS Configuration
+aws_region = "us-west-2"
+
+# EKS Cluster Configuration
+cluster_name    = "my-eks-cluster"
+cluster_version = "1.31"
+
+# VPC Configuration
+vpc_cidr = "10.0.0.0/16"
+
+# Node Groups Configuration
+node_groups = {
+  main = {
+    instance_types = ["t3.medium"]
+    scaling_config = {
+      desired_size = 2
+      max_size     = 2
+      min_size     = 1
+    }
+    disk_size = 20
+  }
+  # Additional node group example
+  # spot = {
+  #   instance_types = ["t3.medium", "t3.medium"]
+  #   scaling_config = {
+  #     desired_size = 1
+  #     max_size     = 2
+  #     min_size     = 0
+  #   }
+  #   disk_size = 30
+  # }
+}
+
+# Helm Chart Configuration
+enable_cert_manager      = true
+enable_external_dns      = true
+enable_secrets_store_csi = true
+enable_nginx_ingress     = true
+enable_argocd            = true
+
+# External DNS Configuration
+# Replace with your actual domain(s)
+external_dns_domain_filters = ["example.com", "subdomain.example.com"]
+
+# Nginx Ingress Configuration
+nginx_ingress_type = "LoadBalancer"
+
+# ArgoCD Configuration
+argocd_server_ingress_enabled = true
+argocd_server_ingress_host    = "argocd.yourdomain.com"
+# argocd_admin_password       = "your-secure-password"  # Leave commented for auto-generated password
+argocd_server_extra_args      = ["--insecure"]  # Required for ingress without TLS termination at ArgoCD level
+
+# EKS Cluster Addons Configuration
+# Uncomment and modify if you want to customize addon versions
+# cluster_addons = {
+#   coredns = {
+#     addon_version = "v1.11.1-eksbuild.9"
+#   }
+#   kube-proxy = {
+#     addon_version = "v1.31.0-eksbuild.3"
+#   }
+#   vpc-cni = {
+#     addon_version = "v1.18.1-eksbuild.3"
+#   }
+#   aws-ebs-csi-driver = {
+#     addon_version = "v1.35.0-eksbuild.1"
+#   }
+# }
+
+# Tags
+tags = {
+  Environment = "dev"
+  Project     = "eks-cluster"
+  Owner       = "terraform"
+  ManagedBy   = "terraform"
+} 
